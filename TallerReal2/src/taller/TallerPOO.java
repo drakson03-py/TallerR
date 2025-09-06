@@ -124,14 +124,122 @@ public class TallerPOO{
 					
 					
 					
-				case("4"):{}
+				case("4"):{
+					double TP=0; double FP=0; double TN=0; double FN=0;double suma=0;
+					
+					for (int i=0 ; i<4;i++) {
+						
+						
+						     TP = matriz[i][0];
+						     FP = matriz[i][1];
+						     TN = matriz[i][2];
+						     FN = matriz[i][3];
+						     double total = TP + FP + TN + FN;
+							 double acurracy = (TP + TN) / total;
+							  suma += acurracy;
+						    
+						
+					}
+					
+					double promedioacurracy = suma/4;
+					System.out.println("El promedio de acurracy es: "+promedioacurracy);
+					
+					
+					
+				}
 				
 				break;
 				}
 				
 			}
 			
-			
+			case("2"):{
+				
+				System.out.println("1. Ver Matriz completa de metricas\n2. Identificar el experimento con mejor F1-Score\n3.Promedio global de las métricas\n4. Comparar 2 experimentos/n5. Comparar CSV con matriz de confucion generada");
+				String eleccion5 = sc.nextLine();
+				
+				
+				switch(eleccion5) {
+				
+				
+				case("1"):{
+					
+					int TP=0; int FP=0; int TN=0; int FN=0;int contador3 = 0;
+					   
+					 
+				 	for (int z=0;z<4;z++) {
+				 	contador3++;
+				 	
+				 	System.out.println("Exp"+contador3);
+				 	System.out.println(" ");
+				 	
+				    TP = matriz[z][0];
+				    FP = matriz[z][1];
+				    TN = matriz[z][2];
+				    FN = matriz[z][3];
+				    
+				    double total = TP + FP + TN + FN;
+				    double acurracy = (TP + TN) / total;
+				    double precision = (double) TP / (TP + FP);
+				    double recall = (double) TP / (TP + FN);
+				    double f1 = 2 * (precision * recall) / (precision + recall);
+				    
+				    System.out.println("Acurracy = " + acurracy);
+				    System.out.println("Precision = " + precision);
+				    System.out.println("Recall = " + recall);
+				    System.out.println("F1-Score = " + f1);
+				    System.out.println(" ");
+				 	}	
+				 	break;
+				}
+				
+				case("2"):{
+					
+					double TP=0; double FP=0; double FN=0;double mejor=0;int contador9=0;
+					
+					for (int i=0 ; i<4;i++) {
+						
+						
+						     TP = matriz[i][0];
+						     FP = matriz[i][1];
+
+						     FN = matriz[i][3];
+						     
+						     double precision = (double) TP / (TP + FP);
+					         double recall = (double) TP / (TP + FN);
+					   	     double f1 = 2 * (precision * recall) / (precision + recall);
+					   	     
+						     if (mejor < f1) {
+						    	 mejor = f1;
+						    	 contador9 = i+1;
+						    	
+						    	 
+						     }
+						
+					}
+					
+					
+					System.out.println("El Mejor f1-Score lo obtubo el Experimento: "+contador9+ ", Con un f1-score de: "+mejor);
+					
+					
+					
+				}
+				
+				
+				
+				
+				
+				
+				
+				}
+				
+				
+				
+				 
+				    
+				
+				
+			}
 			
 			
 			
@@ -149,7 +257,8 @@ public class TallerPOO{
 			
 			
 		
-				
+			
+		
 	sc.close()		;
 	
 			}
