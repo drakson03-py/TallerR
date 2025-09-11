@@ -9,7 +9,7 @@ public class TallerPOO{
 	
 			
 	
-			public static void main(String[] args) throws IOException  {
+		       public static void main(String[] args) throws IOException  {
 				
 				
 				
@@ -224,23 +224,10 @@ public class TallerPOO{
 				}
 				case("3"):{
 					
-					
-					
-					
-					
-					
-				break;
-				}
-				case("4"):{
-					
-					int TP=0; int FP=0; int TN=0; int FN=0;int contador3 = 0;
+					double TP=0; double FP=0; double TN=0; double FN=0;double promAcurracy = 0;double promPrecision = 0;double promRecall = 0;double promF1 = 0;
 					   
 					 
 				 	for (int z=0;z<cantExp;z++) {
-				 	contador3++;
-				 	
-				 	System.out.println("Exp"+contador3);
-				 	System.out.println(" ");
 				 	
 				    TP = matriz[z][0];
 				    FP = matriz[z][1];
@@ -253,8 +240,38 @@ public class TallerPOO{
 				    double recall = (double) TP / (TP + FN);
 				    double f1 = 2 * (precision * recall) / (precision + recall);
 					
-				    
-				 	}}
+				    promAcurracy += acurracy ; promPrecision += precision;
+				    promRecall += recall ; promF1 += f1;
+			
+				 	}
+				 	promAcurracy = promAcurracy/cantExp;
+				 	promPrecision = promPrecision/cantExp;
+				 	promRecall =  promRecall/cantExp;
+				 	promF1 = promF1/cantExp;
+				 	
+				 	System.out.println("El promedio de las metrias de los experimentos es:");
+				 	System.out.println("Promedio Acurracy: "+promAcurracy);
+				 	System.out.println("Promedio Precision: "+promPrecision);
+				 	System.out.println("Promedio Recall: "+promRecall);
+				 	System.out.println("Promedio F1-Score: "+promF1);
+				 	
+
+				 	
+				 	}
+					
+				
+					
+					
+				break;
+				
+				case("4"):{
+					
+					
+					
+					
+					
+					
+				}
 				
 				break;
 				}
