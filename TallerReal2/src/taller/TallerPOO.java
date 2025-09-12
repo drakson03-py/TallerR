@@ -1,3 +1,4 @@
+// Alan Alfredo Galleguillos Castro ICCI Paralelo Rabi
 package taller;
 import java.io.File;
 import java.io.IOException;
@@ -117,16 +118,7 @@ public class TallerPOO{
 					    FN = matriz[eleccion4-1][3];
 					    
 					    
-					    double total = TP + FP + TN + FN;
-					    double acurracy = (TP + TN) / total;
-					    double precision = (double) TP / (TP + FP);
-					    double recall = (double) TP / (TP + FN);
-					    double f1 = 2 * (precision * recall) / (precision + recall);
-					    
-					    System.out.println("Acurracy = " + acurracy);
-					    System.out.println("Precision = " + precision);
-					    System.out.println("Recall = " + recall);
-					    System.out.println("F1-Score = " + f1);
+					    stats(TP,FP,TN,FN);
 					    break;
 					
 				}
@@ -182,17 +174,7 @@ public class TallerPOO{
 				    TN = matriz[z][2];
 				    FN = matriz[z][3];
 				    
-				    double total = TP + FP + TN + FN;
-				    double acurracy = (TP + TN) / total;
-				    double precision = (double) TP / (TP + FP);
-				    double recall = (double) TP / (TP + FN);
-				    double f1 = 2 * (precision * recall) / (precision + recall);
-				    
-				    System.out.println("Acurracy = " + acurracy);
-				    System.out.println("Precision = " + precision);
-				    System.out.println("Recall = " + recall);
-				    System.out.println("F1-Score = " + f1);
-				    System.out.println(" ");
+				    stats(TP,FP,TN,FN);
 				 	}	
 				 	break;
 				}
@@ -266,14 +248,44 @@ public class TallerPOO{
 				
 				case("4"):{
 					
+					System.out.println("Cuales experimentos quieres comparar?:  1 - "+cantExp);
+					int a = sc.nextInt()-1;
+					int b = sc.nextInt()-1;
+					System.out.println("");
+					System.out.println("Experimento " +(a+1));
+					System.out.println("");
 					
+					double TP = matriz[a][0];
+				    double FP = matriz[a][1];
+				    double TN = matriz[a][2];
+				    double FN = matriz[a][3];
+					stats(TP,FP,TN,FN);
 					
+					System.out.println("");
+					System.out.println("Experimento " +(b+1));
+					System.out.println("");
+					double TP2 = matriz[b][0];
+				    double FP2 = matriz[b][1];
+				    double TN2 = matriz[b][2];
+				    double FN2 = matriz[b][3];
+					stats(TP2,FP2,TN2,FN2);
 					
+					System.out.println("");
+					comparar(TP,TP2,"FN",a+1,b+1);
+					comparar(FP,FP2,"FP",a+1,b+1);
+					comparar(TN,TN2,"TN",a+1,b+1);
+					comparar(FN,FN2,"FN",a+1,b+1);
+					System.out.println("");
 					
+				}
+				break;
+				
+				case("5"):{
+					
+					System.out.println();
 					
 				}
 				
-				break;
 				}
 				}
 				
@@ -290,69 +302,35 @@ public class TallerPOO{
 
 			}	
 			
-			public static String metric(int exp) throws IOException{
+			
+			public static double stats(double TP,double FP,double TN,double FN) {
 				
-				//SOLO PARA SABER LA CANTIDAD DE EXPERIMENTOS----------------------------------------------------------
-				File experimentos = new File("textos/experimentos.txt");
-				Scanner lector = new Scanner(experimentos);	
-				int cantExp = 0;
-				while (lector.hasNextLine()) {
-					lector.nextLine();
-					cantExp++;
-				} 
+				    double total = TP + FP + TN + FN;
+				    double acurracy = (TP + TN) / total;
+				    double precision = (double) TP / (TP + FP);
+				    double recall = (double) TP / (TP + FN);
+				    double f1 = 2 * (precision * recall) / (precision + recall);
+				    
+				    
+				    
+				    System.out.println("Acurracy = " + acurracy);
+				    System.out.println("Precision = " + precision);
+				    System.out.println("Recall = " + recall);
+				    System.out.println("F1-Score = " + f1);
+				    
+				    return 0;
+			}
+			public static void comparar(double compA,double compB,String dato,int a,int b) {
 				
-				//------------------------------------------------------------------------------------------------------
-				lector.close();
-				
-				int TP=0; int FP=0; int TN=0; int FN=0;
-				
-				File predicciones = new File("textos/predicciones.txt");
-				Scanner lector2 = new Scanner(predicciones);
-				
-				int matriz[][] = new int[cantExp][4];
-				int contador = -1;
-				
-				// Creacion de la matriz
-				while (lector2.hasNextLine()) {
-					String linea = lector2.nextLine();		
-					String parte[] = linea.split(";");
-					String parte2[] = parte[0].split("");
-					contador = Integer.valueOf(parte2[3])-1;
-					
-					if (parte[1].equals("1") && parte[2].equals("1")) {
-						matriz[contador][0]++;}
-					else if (parte[1].equals("0") && parte[2].equals("1")) {
-						matriz[contador][1]++;
-					}
-					else if (parte[1].equals("0") && parte[2].equals("0")) {
-						matriz[contador][2]++;
-					}
-					else if (parte[1].equals("1") && parte[2].equals("0"))
-						matriz[contador][3]++;
+				if (compA==compB) {
+					System.out.println("El "+dato+" del exp"+a+" y exp"+b+" Son iguales");
 				}
-					
-				lector2.close();	
-				    	
-			    TP = matriz[exp][0];
-			    FP = matriz[exp][1];
-			    TN = matriz[exp][2];
-			    FN = matriz[exp][3];
-			    
-			    double total = TP + FP + TN + FN;
-			    double acurracy = (TP + TN) / total;
-			    double precision = (double) TP / (TP + FP);
-			    double recall = (double) TP / (TP + FN);
-			    double f1 = 2 * (precision * recall) / (precision + recall);
-			    
-			    
-			    System.out.println("Acurracy = " + acurracy);
-			    System.out.println("Precision = " + precision);
-			    System.out.println("Recall = " + recall);
-			    System.out.println("F1-Score = " + f1);
-			    System.out.println(" ");
-			 	
-			    
-			 	return null;
+				else if (compA>compB) {
+					System.out.println("El "+dato+" del exp"+a+" es mayor al del exp"+b);
+				}
+				else if (compA<compB) {
+					System.out.println("El "+dato+" del exp"+b+" es mayor al del exp"+a);
+				}
 				
 				
 			}
